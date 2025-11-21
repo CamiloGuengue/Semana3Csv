@@ -1,0 +1,120 @@
+                          ┌───────────────────────────┐
+                     │        INICIO             │
+                     └──────────────┬────────────┘
+                                    │
+                                    ▼
+                      ┌──────────────────────────┐
+                      │ inventario = []          │
+                      └──────────────┬───────────┘
+                                    │
+                            ┌───────▼────────┐
+                            │  MENU PRINCIPAL │
+                            └───────┬────────┘
+                                    │
+                                    ▼
+                     ┌──────────────────────────────┐
+                     │ Mostrar opciones del menú     │
+                     └──────────────┬───────────────┘
+                                    │
+                                    ▼
+                     ┌──────────────────────────────┐
+                     │ Leer opción (opcion)          │
+                     └──────────────┬───────────────┘
+                                    │
+                                    ▼
+                    ┌─────────────────────────────────────┐
+                    │ ¿opcion?                            │
+                    └─────────────────┬───────────────────┘
+                                      │
+        ┌─────────────────────────────┼────────────────────────────────────────────────────────┐
+        │                             │                                                        │
+        ▼                             ▼                                                        ▼
+
+Case 1: AGREGAR PRODUCTO     Case 2: MOSTRAR INVENTARIO                           Case 3: BUSCAR PRODUCTO
+────────────────────────     ─────────────────────────                           ─────────────────────────
+- Pedir nombre               - llamar mostrar_inventario                         - Pedir nombre
+- Pedir precio               - Mostrar datos                                      - llamar buscar_producto
+- Pedir cantidad
+- llamar agregar_producto
+
+        │                             │                                                        │
+        └─────────────────────────────┴────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+
+Case 4: ACTUALIZAR PRODUCTO
+───────────────────────────
+- Pedir nombre
+- llamar actualizar_producto
+
+                                      │
+                                      ▼
+
+Case 5: ELIMINAR PRODUCTO
+──────────────────────────
+- Pedir nombre
+- llamar elimnar_producto
+
+                                      │
+                                      ▼
+
+Case 6: VER ESTADÍSTICAS
+─────────────────────────
+- llamar calcular_estadisticas
+
+                                      │
+                                      ▼
+
+Case 7: SALIR
+──────────────
+- Finalizar programa
+
+                                      │
+                                      ▼
+
+Case 8: GUARDAR CSV
+────────────────────
+- llamar guardar_csv(inventario, 'inventario.csv')
+
+                                      │
+                                      ▼
+
+Case 9: CARGAR CSV
+───────────────────
+- cargados, invalidas = cargar_csv("inventario.csv")
+- ¿cargados está vacío?
+     Sí → mensaje "No se cargaron productos"
+     No → pedir opción S/N
+
+- Si S → inventario_actual = cargados
+         accion = "Sobrescripción"
+
+- Si N → FUSIÓN:
+         • Para cada producto nuevo:
+               - Si existe en inventario_actual:
+                    actualizar cantidad y precio
+               - Si no existe:
+                    agregar a inventario_actual
+         • accion = "Fusión"
+
+- Mostrar inventario actualizado
+
+
+                                      │
+                                      ▼
+
+Case _ (default):
+──────────────────
+- Mostrar mensaje "ingrese un valor valido"
+
+                                      │
+                                      ▼
+                           ┌────────────────────────┐
+                           │ Regresar al menú       │
+                           └───────────┬────────────┘
+                                       │
+                                       ▼
+                                (Se repite bucle)
+
+
+
